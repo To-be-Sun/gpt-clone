@@ -1,73 +1,105 @@
-// 🔽 クライアントコンポーネントとして動作させるための宣言
+// Next.js App Routerでのメインランディングページ（認証画面）
+// ユーザー登録とログイン機能を提供し、認証後はチャット画面にリダイレクト
 
-// 🔽 必要なReactフック・Next.jsルーター・UIコンポーネント・APIクライアントを読み込む
+// クライアントサイドレンダリング指定（状態管理とブラウザAPIを使用するため）
 "use client"
 
-import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { apiClient, authUtils } from "@/lib/api-client"
+// React関連のインポート
+import { useState, useEffect } from "react"    // 状態管理とライフサイクル管理
+import { useRouter } from "next/navigation"     // Next.jsのプログラマティックナビゲーション
 
+// UI コンポーネントのインポート（shadcn/ui）
+import { Button } from "@/components/ui/button"  // スタイル付きボタンコンポーネント
+import { Input } from "@/components/ui/input"    // スタイル付き入力フィールドコンポーネント
+
+// カスタムAPI関連のインポート
+import { apiClient, authUtils } from "@/lib/api-client"  // バックエンドAPIクライアントと認証ユーティリティ
+
+/**
+ * ホームページコンポーネント（認証画面）
+ * 
+ * 機能:
+ * - ユーザー登録とログインフォームの表示
+ * - 既存ユーザーの自動ログイン判定とリダイレクト
+ * - 認証成功後のチャット画面への遷移
+ * - エラーハンドリングとローディング状態の管理
+ * 
+ * @returns JSX.Element 認証画面のUIコンポーネント
+ */
 export default function HomePage() {
-  // 🔽 ログイン/登録フォームで使用する状態変数を定義
-  const [isLogin, setIsLogin] = useState(true)
-  const [username, setUsername] = useState("")
-  const [password, setPassword] = useState("")
-  const [error, setError] = useState("")
-  const [loading, setLoading] = useState(false)
+  // 🔽 認証フォームの状態管理
+  const [isLogin, setIsLogin] = useState(true)      // ログイン/登録モードの切り替えフラグ
+  const [username, setUsername] = useState("")      // 入力されたユーザー名
+  const [password, setPassword] = useState("")      // 入力されたパスワード
+  const [error, setError] = useState("")            // エラーメッセージの表示制御
+  const [loading, setLoading] = useState(false)     // API処理中のローディング状態
+  
+  // Next.js のプログラマティックナビゲーション（画面遷移制御）
   const router = useRouter()
 
-  // 🔽 ページ読み込み時：既にJWTトークンがある（=ログイン済み）場合はチャットページへ自動リダイレクト
+  // 🔽 ページ初期化時の自動ログイン判定
+  // ブラウザのlocalStorageにJWTトークンが保存されている場合、
+  // 既にログイン済みと判断してチャット画面へ自動リダイレクト
   useEffect(() => {
     if (authUtils.isAuthenticated()) {
-      router.replace("/chat")
+      router.replace("/chat")  // replace()で履歴に残さずリダイレクト
     }
-  }, [router])
+  }, [router])  // routerが変更された時のみ実行
 
-  // 🔽 ログイン or 新規登録の認証処理を実行するメイン関数
+  /**
+   * 認証フォーム送信時のハンドラー関数
+   * ログインモードまたは新規登録モードに応じて適切なAPI呼び出しを実行
+   * 
+   * @param e - フォーム送信イベント
+   */
   const handleAuth = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError("")
-    setLoading(true)
+    e.preventDefault()  // ブラウザデフォルトのフォーム送信を阻止
+    setError("")        // 前回のエラーメッセージをクリア
+    setLoading(true)    // ローディング状態を開始
 
     try {
-      // 🔽 ログインモードの場合の処理
+      // 🔽 ログインモードの処理フロー
       if (isLogin) {
+        // バックエンドAPIにログイン要求を送信
         const response = await apiClient.login(username, password)
         
+        // API呼び出し失敗時のエラーハンドリング
         if (!response.success) {
           setError(response.error || "Login failed")
           return
         }
 
+        // ログイン成功：JWTトークンをlocalStorageに保存してチャット画面へ遷移
         if (response.data?.access_token) {
-          authUtils.setToken(response.data.access_token)
-          router.push("/chat")
+          authUtils.setToken(response.data.access_token)  // トークンをブラウザに保存
+          router.push("/chat")                            // チャット画面にリダイレクト
         }
       } else {
-        // 🔽 新規登録モードの場合の処理
+        // 🔽 新規登録モードの処理フロー
+        // バックエンドAPIに新規登録要求を送信
         const response = await apiClient.register(username, password)
         
+        // API呼び出し失敗時のエラーハンドリング
         if (!response.success) {
           setError(response.error || "Registration failed")
           return
         }
 
+        // 登録成功：フォームをリセットしてログインモードに切り替え
         if (response.data?.message) {
-          // 登録成功時は自動的にログインモードに切り替え
-          setIsLogin(true)
-          setError("")
-          setUsername("")
-          setPassword("")
-          alert("Registration successful! Please log in.")
+          setIsLogin(true)     // ログインモードに自動切り替え
+          setError("")         // エラーメッセージをクリア
+          setUsername("")      // フォーム入力値をリセット
+          setPassword("")      // フォーム入力値をリセット
+          alert("Registration successful! Please log in.")  // 成功通知
         }
       }
     } catch (err) {
+      // ネットワークエラーや予期しないエラーのハンドリング
       setError("An error occurred during authentication")
       console.error("Auth error:", err)
     } finally {
-      setLoading(false)
+      setLoading(false)  // ローディング状態を終了
     }
   }
 

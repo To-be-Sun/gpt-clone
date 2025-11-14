@@ -1,21 +1,33 @@
-"use client"
+// GPT Clone チャット画面メインコンポーネント
+// リアルタイムチャット、会話履歴管理、サイドバーナビゲーションを統合
 
-import { useState, useEffect, useRef } from "react"
-import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Card, CardContent } from "@/components/ui/card"
-import { ScrollArea } from "@/components/ui/scroll-area"
+"use client"  // クライアントサイドレンダリング指定
+
+// React関連インポート
+import { useState, useEffect, useRef } from "react"    // 状態管理、副作用、DOM参照
+import { useRouter } from "next/navigation"             // Next.js ナビゲーション
+
+// UIコンポーネント（shadcn/ui）
+import { Button } from "@/components/ui/button"         // スタイル付きボタン
+import { Input } from "@/components/ui/input"           // スタイル付き入力フィールド
+import { Textarea } from "@/components/ui/textarea"     // 複数行テキスト入力
+import { Card, CardContent } from "@/components/ui/card" // カードレイアウト
+import { ScrollArea } from "@/components/ui/scroll-area" // スクロール可能領域
+
+// アイコン（Lucide React）
 import { Plus, LogOut, Trash2, Edit2, Menu, MessageCircle } from "lucide-react"
+
+// サイドバー関連コンポーネント
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarFooter,
-  SidebarTrigger,
-  useSidebar,
+  Sidebar,           // サイドバーコンテナ
+  SidebarContent,    // サイドバーメインコンテンツ
+  SidebarHeader,     // サイドバーヘッダー
+  SidebarFooter,     // サイドバーフッター
+  SidebarTrigger,    // サイドバー開閉トリガー
+  useSidebar,        // サイドバー状態管理フック
 } from "@/components/ui/sidebar"
+
+// カスタムAPI・認証ライブラリ
 import { apiClient, authUtils } from "@/lib/api-client"
 
 interface Message {

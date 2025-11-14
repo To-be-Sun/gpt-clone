@@ -1,4 +1,7 @@
 # app/routers/chat.py
+# チャット機能のAPIエンドポイント群
+# GPTとの会話、履歴管理、会話の作成・削除・名前変更機能を提供
+
 from fastapi import APIRouter, Depends, HTTPException, Form, Query, Request
 from sqlalchemy.orm import Session
 from app.services import openai as openai_service
@@ -8,6 +11,8 @@ from app.db import get_db
 import uuid
 from datetime import datetime
 
+# チャット関連のAPIルーターを作成
+# このルーターは main.py で "/chat" プレフィックス付きで登録される
 router = APIRouter()
 
 

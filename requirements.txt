@@ -1,8 +1,22 @@
-fastapi
-uvicorn[standard]
-python-dotenv
-pydantic
-SQLAlchemy>=2
-passlib[bcrypt]
-python-jose[cryptography]
-httpx
+# GPT Clone バックエンド（FastAPI）の依存関係定義
+# Python pip でインストールする必要なライブラリとそのバージョン制約
+
+# Web フレームワーク
+fastapi                      # 高性能Web API フレームワーク（OpenAPI自動生成対応）
+uvicorn[standard]           # ASGI サーバー（FastAPI のランタイム、標準機能付き）
+
+# 設定管理
+python-dotenv               # .env ファイルからの環境変数読み込み
+
+# データ検証・シリアライゼーション
+pydantic                    # データ検証・シリアライゼーションライブラリ（FastAPI標準）
+
+# データベース
+SQLAlchemy>=2               # Python ORM ライブラリ（バージョン2以降）
+
+# セキュリティ・認証
+passlib[bcrypt]             # パスワードハッシュ化ライブラリ（bcrypt アルゴリズム含む）
+python-jose[cryptography]   # JWT トークン処理ライブラリ（暗号化機能付き）
+
+# HTTP クライアント
+httpx                       # 非同期 HTTP クライアント（外部API呼び出し用）
