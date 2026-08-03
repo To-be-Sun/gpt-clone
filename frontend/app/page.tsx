@@ -105,15 +105,18 @@ export default function HomePage() {
 
   // 🔽 ここから画面の描画部分（フォームUI）
   return (
-    <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    // w-full: 親の SidebarProvider(flex コンテナ) を満たして中央寄せを効かせる（これが無いと内容幅に縮んで左寄りになる）
+    // 位置: モバイルは上寄せ(items-start)、sm以上は縦中央(items-center)。余白もメディアクエリで調整
+    <div className="min-h-screen w-full bg-white dark:bg-black flex items-start sm:items-center justify-center px-4 pt-12 pb-8 sm:py-12">
+      {/* 幅: max-w をブレークポイントごとに拡大 */}
+      <div className="w-full max-w-sm sm:max-w-md lg:max-w-lg mx-auto">
         {/* Logo & Title */}
-        <div className="text-center mb-8">
-          <div className="text-5xl mb-4">💬</div>
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+        <div className="text-center mb-6 sm:mb-8">
+          <div className="text-4xl sm:text-5xl mb-3 sm:mb-4">💬</div>
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-2">
             GPT Clone
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
             {isLogin ? "Welcome back" : "Create your account"}
           </p>
         </div>

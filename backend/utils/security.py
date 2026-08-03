@@ -1,5 +1,5 @@
 
-# app/utils/security.py
+# backend/utils/security.py
 # 目的: パスワードのハッシュ化とJWTの発行/検証を行うセキュリティユーティリティ
 
 from passlib.context import CryptContext  # パスワードハッシュ（bcrypt等）をまとめて扱うためのコンテキスト

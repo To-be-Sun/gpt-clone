@@ -1,10 +1,10 @@
-# app/init_db.py
+# backend/init_db.py
 # データベース初期化スクリプト
 # SQLAlchemyモデル定義に基づいてデータベーステーブルを作成する
 
-from app.db import Base, engine
-from app.models.user import User
-from app.models.chat import Chat
+from backend.db import Base, engine
+from backend.models.user import User
+from backend.models.chat import Chat
 
 def init():
     """
@@ -30,7 +30,7 @@ if __name__ == "__main__":
     コマンドライン実行時のエントリーポイント
     
     実行方法:
-    python app/init_db.py
+    python backend/init_db.py
     
     または開発環境での自動実行（main.pyの@app.on_event("startup")）
     """

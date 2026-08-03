@@ -1,12 +1,12 @@
-# app/routers/auth.py
+# backend/routers/auth.py
 # ユーザー認証機能のAPIエンドポイント群
 # 新規登録とログイン機能を提供し、JWTトークンベースの認証を実装
 
 from fastapi import APIRouter, HTTPException, Depends, Form
 from sqlalchemy.orm import Session
-from app.models import user as user_model
-from app.utils import security
-from app.db import get_db
+from backend.models import user as user_model
+from backend.utils import security
+from backend.db import get_db
 from jose import JWTError
 from datetime import timedelta
 

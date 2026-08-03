@@ -1,0 +1,14 @@
+frontend
+.git
+.venv
+venv
+env
+__pycache__
+*.py[cod]
+*.egg-info
+.env
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+README.md

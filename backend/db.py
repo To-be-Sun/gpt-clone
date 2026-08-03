@@ -1,4 +1,4 @@
-# app/db.py
+# backend/db.py
 # データベース接続とセッション管理の設定
 # SQLAlchemyを使用してデータベースとの接続を抽象化し、ORMを提供
 

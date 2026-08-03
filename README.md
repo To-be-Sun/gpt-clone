@@ -53,7 +53,7 @@ cp .env.example .env
 
 ```bash
 cd /Users/iroha/backend-101-gpt-clone
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 バックエンドは `http://localhost:8000` で起動します。
@@ -65,7 +65,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 ```bash
 # フロントエンドディレクトリに移動
-cd gptclone-frontend
+cd frontend
 
 # 依存パッケージをインストール
 pnpm install
@@ -104,7 +104,7 @@ npm run dev
 
 ```
 backend-101-gpt-clone/
-├── app/                          # FastAPI バックエンド
+├── backend/                      # FastAPI バックエンド
 │   ├── main.py                   # メインアプリケーション
 │   ├── db.py                     # データベース設定
 │   ├── models/                   # SQLAlchemy モデル
@@ -118,7 +118,7 @@ backend-101-gpt-clone/
 │   └── utils/                    # ユーティリティ
 │       └── security.py           # JWT トークン管理
 │
-├── gptclone-frontend/            # Next.js フロントエンド
+├── frontend/                     # Next.js フロントエンド
 │   ├── app/
 │   │   ├── page.tsx              # ホームページ
 │   │   ├── chat/

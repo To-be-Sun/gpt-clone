@@ -4,6 +4,7 @@
 # Web フレームワーク
 fastapi                      # 高性能Web API フレームワーク（OpenAPI自動生成対応）
 uvicorn[standard]           # ASGI サーバー（FastAPI のランタイム、標準機能付き）
+python-multipart            # フォームデータ解析（chat ルーターの Form(...) で必要）
 
 # 設定管理
 python-dotenv               # .env ファイルからの環境変数読み込み
@@ -16,7 +17,11 @@ SQLAlchemy>=2               # Python ORM ライブラリ（バージョン2以�
 
 # セキュリティ・認証
 passlib[bcrypt]             # パスワードハッシュ化ライブラリ（bcrypt アルゴリズム含む）
+bcrypt<4.1                  # passlib 1.7.4 は bcrypt>=4.1 と非互換（__about__ 削除）のため 4.0.x に固定
 python-jose[cryptography]   # JWT トークン処理ライブラリ（暗号化機能付き）
 
 # HTTP クライアント
 httpx                       # 非同期 HTTP クライアント（外部API呼び出し用）
+
+# OpenAI
+openai                      # OpenAI 公式 SDK（app/services/openai.py で使用）

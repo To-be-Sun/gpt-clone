@@ -1,13 +1,13 @@
-# app/main.py
+# backend/main.py
 # GPT Cloneアプリケーションのメインエントリーポイント
 # FastAPIを使用してREST APIサーバーを構築し、フロントエンドからの認証・チャット要求を処理する
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import auth, chat
+from backend.routers import auth, chat
 from dotenv import load_dotenv
-from app.db import Base, engine
-from app.models import user as user_model, chat as chat_model
+from backend.db import Base, engine
+from backend.models import user as user_model, chat as chat_model
 import os
 
 # 環境変数の読み込み（.envファイルからOpenAI API KeyやJWT設定などを取得）

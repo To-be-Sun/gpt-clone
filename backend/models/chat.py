@@ -1,10 +1,10 @@
-# app/models/chat.py
+# backend/models/chat.py
 # チャット履歴を管理するデータベースモデル
 # ユーザーとGPTの会話をターン単位で保存し、複数ターンの会話セッションを管理
 
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
 from datetime import datetime
-from app.db import Base
+from backend.db import Base
 
 class Chat(Base):
     """

@@ -1,13 +1,14 @@
-# app/routers/chat.py
+# backend/routers/chat.py
 # チャット機能のAPIエンドポイント群
 # GPTとの会話、履歴管理、会話の作成・削除・名前変更機能を提供
 
 from fastapi import APIRouter, Depends, HTTPException, Form, Query, Request
 from sqlalchemy.orm import Session
-from app.services import openai as openai_service
-from app.models import chat as chat_model
-from app.utils import security
-from app.db import get_db
+from openai import AuthenticationError, RateLimitError, APIStatusError
+from backend.services import openai as openai_service
+from backend.models import chat as chat_model
+from backend.utils import security
+from backend.db import get_db
 import uuid
 from datetime import datetime
 
@@ -46,10 +47,32 @@ def chat(
     messages_for_openai.append({"role": "user", "content": message})
 
     # GPT API呼び出し（会話履歴を含める）
+    # OpenAI 由来のエラーは種類に応じて適切なHTTPステータスと分かりやすいメッセージに変換する
     try:
         response = openai_service.generate_response_with_history(messages_for_openai)
+    except RuntimeError as e:
+        # APIキー未設定（サービス層の _get_client が送出）
+        raise HTTPException(status_code=503, detail=str(e))
+    except AuthenticationError:
+        raise HTTPException(status_code=502, detail="OpenAI rejected the API key. Check OPENAI_API_KEY.")
+    except (RateLimitError, APIStatusError) as e:
+        # クレジット不足(insufficient_quota)やレート制限。課金の問題はコードでは解決できない旨を明示。
+        status = getattr(e, "status_code", 429)
+        detail = "OpenAI request failed."
+        try:
+            body = getattr(e, "body", None) or {}
+            code = body.get("code") if isinstance(body, dict) else None
+            msg = body.get("message") if isinstance(body, dict) else None
+            if code == "insufficient_quota" or "credit" in (msg or "").lower():
+                detail = ("Your OpenAI account has no remaining credits/quota. "
+                          "Add billing credits at https://platform.openai.com/settings/organization/billing/")
+            elif msg:
+                detail = f"OpenAI error: {msg}"
+        except Exception:
+            pass
+        raise HTTPException(status_code=502 if status >= 500 else status, detail=detail)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"OpenAI API error: {e}")
+        raise HTTPException(status_code=502, detail=f"OpenAI request failed: {e}")
 
     # 新規会話か既存会話かを判定
     if not conversation_id:

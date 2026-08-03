@@ -20,11 +20,11 @@ env/
 Thumbs.db
 
 # Node/npm (frontend)
-gptclone-frontend/node_modules/
-gptclone-frontend/.next/
-gptclone-frontend/out/
-gptclone-frontend/.env.local
-gptclone-frontend/.env.*.local
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+frontend/.env.*.local
 
 # Python
 __pycache__/

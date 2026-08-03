@@ -1,10 +1,10 @@
-# app/models/user.py
+# backend/models/user.py
 # ユーザーアカウント情報を管理するデータベースモデル
 # 認証に必要なユーザー名とハッシュ化パスワードを保存
 
 from sqlalchemy import Column, Integer, String, DateTime
 from datetime import datetime
-from app.db import Base
+from backend.db import Base
 
 class User(Base):
     """
