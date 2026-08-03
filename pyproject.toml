@@ -1,5 +1,30 @@
-# Vercel 用の設定（バックエンドを Vercel の Python ランタイムにデプロイするため）
-# Vercel はデフォルトで app.py/index.py/server.py/main.py などを探すが、
-# 本プロジェクトのエントリポイントは backend/main.py の `app` なので明示する。
+# Vercel（uv）と Python プロジェクト定義。
+# Vercel は pyproject.toml を見つけると uv で依存をインストールするため、
+# requirements.txt と同じ依存関係をここにも定義する（Docker は引き続き requirements.txt を使用）。
+[project]
+name = "gpt-clone-backend"
+version = "1.0.0"
+description = "GPT Clone FastAPI backend"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "python-multipart",
+    "python-dotenv",
+    "pydantic",
+    "SQLAlchemy>=2",
+    "psycopg2-binary",
+    "passlib[bcrypt]",
+    "bcrypt<4.1",
+    "python-jose[cryptography]",
+    "httpx",
+    "openai",
+]
+
+# アプリであり配布パッケージではないので、uv にビルドさせない（依存インストールのみ）
+[tool.uv]
+package = false
+
+# Vercel のエントリポイント: backend/main.py の `app`（FastAPI インスタンス）
 [tool.vercel]
 entrypoint = "backend.main:app"
