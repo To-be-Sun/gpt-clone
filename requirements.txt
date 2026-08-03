@@ -14,6 +14,7 @@ pydantic                    # データ検証・シリアライゼーション�
 
 # データベース
 SQLAlchemy>=2               # Python ORM ライブラリ（バージョン2以降）
+psycopg2-binary             # PostgreSQL ドライバ（本番/Vercel で DATABASE_URL に postgres を使う場合に必要）
 
 # セキュリティ・認証
 passlib[bcrypt]             # パスワードハッシュ化ライブラリ（bcrypt アルゴリズム含む）

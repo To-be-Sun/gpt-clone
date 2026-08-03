@@ -1,0 +1,5 @@
+# Vercel 用の設定（バックエンドを Vercel の Python ランタイムにデプロイするため）
+# Vercel はデフォルトで app.py/index.py/server.py/main.py などを探すが、
+# 本プロジェクトのエントリポイントは backend/main.py の `app` なので明示する。
+[tool.vercel]
+entrypoint = "backend.main:app"

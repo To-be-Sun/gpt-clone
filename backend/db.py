@@ -12,8 +12,12 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # データベース接続URLを環境変数から取得
-# デフォルトはSQLiteファイル（./app.db）、本番ではPostgreSQL等のURLに変更可能
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./app.db")
+# 優先順位: DATABASE_URL → POSTGRES_URL（Vercel Postgres が自動設定する変数）→ SQLite(ローカル既定)
+DATABASE_URL = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or "sqlite:///./app.db"
+
+# Vercel Postgres / Heroku 等は "postgres://" スキームを使うが、SQLAlchemy 2 は "postgresql://" を要求するため正規化
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
 # SQLAlchemyエンジンの作成
 # エンジンはデータベースへの接続プールを管理し、SQL実行の基盤となる
