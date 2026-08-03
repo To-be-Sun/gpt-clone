@@ -24,7 +24,9 @@ if DATABASE_URL.startswith("postgres://"):
 engine = create_engine(
     DATABASE_URL,
     # SQLite使用時のスレッドセーフティ設定（他のDBでは不要）
-    connect_args={"check_same_thread": False} if "sqlite" in DATABASE_URL else {}
+    connect_args={"check_same_thread": False} if "sqlite" in DATABASE_URL else {},
+    # サーバーレス(Vercel)では接続がインスタンス間で切れることがあるため、使用前に生存確認する
+    pool_pre_ping=True,
 )
 
 # データベースセッションファクトリーの作成
