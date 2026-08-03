@@ -3,7 +3,9 @@
 // 認証、チャット、エラーハンドリングを統一的に管理
 
 // バックエンドAPIのベースURL（環境変数から取得、デフォルトはlocalhost）
-const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000"
+// 末尾スラッシュを除去: env に "https://api.example.com/" が入っても `//auth/...` の二重スラッシュ
+// （Vercel が 308 リダイレクトを返し CORS でブロックされる）を防ぐ
+const API_BASE_URL = (process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000").replace(/\/+$/, "")
 
 // 共通APIレスポンス型定義
 interface ApiResponse<T> {
